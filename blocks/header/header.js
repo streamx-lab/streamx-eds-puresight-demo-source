@@ -1,5 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { getTextLabel } from '../../scripts/commons.js';
+import loadHeaderSearch from '../../scripts/search-navigation.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 export default async function decorate(block) {
@@ -35,17 +36,18 @@ export default async function decorate(block) {
             />
           </a>
 
-          <a
-            role="button"
+          <button
+            type="button"
             class="navbar-burger"
             aria-label="menu"
             aria-expanded="false"
+            aria-controls="navMenu"
             data-target="navMenu"
           >
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
-          </a>
+          </button>
         </div>
 
         <div class="navbar-menu" id="navMenu">
@@ -62,5 +64,18 @@ export default async function decorate(block) {
     </nav>
   `);
 
-  block.replaceWith(headerFragment.children[0]);
+  const nav = headerFragment.children[0];
+  block.replaceWith(nav);
+  const burger = nav.querySelector('.navbar-burger');
+  // Kyanite owns click toggling; keep its expanded state accessible to keyboard users.
+  new MutationObserver(() => {
+    burger.setAttribute('aria-expanded', String(burger.classList.contains('is-active')));
+  }).observe(burger, { attributes: true, attributeFilter: ['class'] });
+  loadHeaderSearch(nav.querySelector('#autocomplete'), fragment.querySelector('.search-config'))
+    .catch(() => {
+      const message = document.createElement('p');
+      message.textContent = 'Search is temporarily unavailable.';
+      message.setAttribute('role', 'status');
+      nav.querySelector('#autocomplete').replaceChildren(message);
+    });
 }

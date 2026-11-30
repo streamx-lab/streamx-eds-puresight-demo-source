@@ -1,3 +1,5 @@
+/* stylelint-disable selector-class-pattern, custom-property-pattern -- Existing StreamX and PureSight names. */
+
 /* header block styles */
 
 header {
@@ -5,4 +7,80 @@ header {
   top: 0;
   z-index: 1;
   background: white;
+}
+
+/* Match the original PureSight autocomplete field without affecting results inputs. */
+header .navbar #autocomplete {
+  width: 256px;
+  max-width: 100%;
+}
+
+header #autocomplete .stx-query-input {
+  font-family: var(--aa-font-family, inherit);
+  font-size: var(--aa-font-size, 16px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+header #autocomplete .stx-query-input__controls {
+  gap: 0;
+  width: 100%;
+  border: 1px solid rgb(var(--aa-input-border-color-rgb, 128, 126, 163), var(--aa-input-border-color-alpha, 0.8));
+  border-radius: 3px;
+  background: #fff;
+}
+
+header #autocomplete .stx-query-input__controls:focus-within {
+  border-color: rgb(var(--aa-primary-color-rgb, 62, 52, 211));
+  box-shadow: 0 0 0 2px rgb(var(--aa-primary-color-rgb, 62, 52, 211), 0.2), inset 0 0 0 2px rgb(var(--aa-primary-color-rgb, 62, 52, 211), 0.2);
+}
+
+header #autocomplete .stx-query-input__input-wrapper {
+  min-width: 0;
+}
+
+header #autocomplete .stx-query-input__input {
+  height: var(--aa-search-input-height, 44px);
+  padding: 0 38px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgb(var(--aa-text-color-rgb, 38, 38, 39));
+  font: inherit;
+  box-shadow: none;
+}
+
+header #autocomplete .stx-query-input__input::placeholder {
+  color: rgb(var(--aa-muted-color-rgb, 128, 126, 163), 0.6);
+  opacity: 1;
+}
+
+header #autocomplete .stx-query-input__search-button {
+  order: -1;
+  flex: 0 0 39px;
+  width: 39px;
+  min-width: 39px;
+  max-width: 39px;
+  height: var(--aa-search-input-height, 44px);
+  padding: 0 8px 0 3px;
+  color: var(--color-grey--500, #959595);
+}
+
+header #autocomplete .stx-query-input__clear-button {
+  right: 0;
+  width: 38px;
+  min-width: 38px;
+  max-width: 38px;
+  height: var(--aa-search-input-height, 44px);
+  color: rgb(var(--aa-muted-color-rgb, 128, 126, 163), 0.6);
+}
+
+header #autocomplete .stx-query-input__clear-button:hover {
+  color: rgb(var(--aa-text-color-rgb, 38, 38, 39));
+}
+
+header #autocomplete .stx-query-input__controls svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
