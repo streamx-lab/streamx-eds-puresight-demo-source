@@ -9,78 +9,184 @@ header {
   background: white;
 }
 
-/* Match the original PureSight autocomplete field without affecting results inputs. */
-header .navbar #autocomplete {
-  width: 256px;
+/* Match the standalone search input in the AEM header. */
+.puresight-header-search {
+  width: 100%;
   max-width: 100%;
 }
 
-header #autocomplete .stx-query-input {
-  font-family: var(--aa-font-family, inherit);
-  font-size: var(--aa-font-size, 16px);
-  font-weight: 400;
-  line-height: 1;
+@media (width >= 1024px) {
+  .puresight-header-search {
+    width: 16rem;
+  }
 }
 
-header #autocomplete .stx-query-input__controls {
-  gap: 0;
+.puresight-header-search .stx-query-input {
+  --stx-input-height: 44px;
+  --stx-input-icon-size: 20px;
+  --stx-input-text: #262627;
+  --stx-input-muted: rgb(128 126 163 / 60%);
+  --stx-input-border: rgb(128 126 163 / 80%);
+  --stx-input-focus: #3e34d3;
+
+  position: relative;
   width: 100%;
-  border: 1px solid rgb(var(--aa-input-border-color-rgb, 128, 126, 163), var(--aa-input-border-color-alpha, 0.8));
+  min-width: 0;
+  color: var(--stx-input-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1em;
+  text-align: left;
+}
+
+.puresight-header-search .stx-query-input__controls {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--stx-input-border);
   border-radius: 3px;
   background: #fff;
 }
 
-header #autocomplete .stx-query-input__controls:focus-within {
-  border-color: rgb(var(--aa-primary-color-rgb, 62, 52, 211));
-  box-shadow: 0 0 0 2px rgb(var(--aa-primary-color-rgb, 62, 52, 211), 0.2), inset 0 0 0 2px rgb(var(--aa-primary-color-rgb, 62, 52, 211), 0.2);
+.puresight-header-search .stx-query-input__controls:focus-within {
+  border-color: var(--stx-input-focus);
+  box-shadow:
+    0 0 0 2px rgb(62 52 211 / 20%),
+    inset 0 0 0 2px rgb(62 52 211 / 20%);
 }
 
-header #autocomplete .stx-query-input__input-wrapper {
+.puresight-header-search .stx-query-input__input-wrapper {
+  flex: 1 1 0;
   min-width: 0;
 }
 
-header #autocomplete .stx-query-input__input {
-  height: var(--aa-search-input-height, 44px);
-  padding: 0 38px 0 0;
+.puresight-header-search .stx-query-input__input {
+  width: 100%;
+  height: var(--stx-input-height);
+  margin: 0;
+  padding: 0 44px 0 0;
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: rgb(var(--aa-text-color-rgb, 38, 38, 39));
+  color: var(--stx-input-text);
   font: inherit;
   box-shadow: none;
 }
 
-header #autocomplete .stx-query-input__input::placeholder {
-  color: rgb(var(--aa-muted-color-rgb, 128, 126, 163), 0.6);
+.puresight-header-search .stx-query-input__input::placeholder {
+  color: var(--stx-input-muted);
   opacity: 1;
 }
 
-header #autocomplete .stx-query-input__search-button {
+.puresight-header-search .stx-query-input__input:focus {
+  outline: none;
+}
+
+.puresight-header-search .stx-query-input__search-button,
+.puresight-header-search .stx-query-input__clear-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--stx-input-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--stx-input-muted);
+  line-height: 1;
+}
+
+.puresight-header-search .stx-query-input__search-button {
   order: -1;
-  flex: 0 0 39px;
-  width: 39px;
-  min-width: 39px;
-  max-width: 39px;
-  height: var(--aa-search-input-height, 44px);
-  padding: 0 8px 0 3px;
-  color: var(--color-grey--500, #959595);
+  flex: 0 0 47px;
+  min-width: 0;
+  width: 47px;
+  max-width: none;
+  color: #959595;
 }
 
-header #autocomplete .stx-query-input__clear-button {
+.puresight-header-search .stx-query-input__clear-button {
   right: 0;
-  width: 38px;
-  min-width: 38px;
-  max-width: 38px;
-  height: var(--aa-search-input-height, 44px);
-  color: rgb(var(--aa-muted-color-rgb, 128, 126, 163), 0.6);
+  width: 44px;
+  max-width: none;
 }
 
-header #autocomplete .stx-query-input__clear-button:hover {
-  color: rgb(var(--aa-text-color-rgb, 38, 38, 39));
+.puresight-header-search .stx-query-input__clear-button.stx-hidden,
+.puresight-header-search .stx-query-input__search-button[hidden] {
+  display: none;
 }
 
-header #autocomplete .stx-query-input__controls svg {
-  width: 20px;
-  height: 20px;
+.puresight-header-search .stx-query-input__clear-button:hover,
+.puresight-header-search .stx-query-input__search-button:hover {
+  color: var(--stx-input-text);
+}
+
+.puresight-header-search .stx-query-input__clear-button:focus-visible,
+.puresight-header-search .stx-query-input__search-button:focus-visible {
+  outline: 2px solid var(--stx-input-focus);
+  outline-offset: -4px;
+}
+
+.puresight-header-search .stx-query-input svg {
+  display: block;
+  width: var(--stx-input-icon-size);
+  height: var(--stx-input-icon-size);
   flex-shrink: 0;
+}
+
+.puresight-header-search .stx-query-input__suggestions-wrapper {
+  position: absolute;
+  inset: calc(100% + 8px) 0 auto;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(650px, 60vh);
+  margin: 0;
+  padding: 0;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(35 38 59 / 10%),
+    0 6px 16px -4px rgb(35 38 59 / 15%);
+  overflow: hidden auto;
+  z-index: 1;
+}
+
+.puresight-header-search .stx-query-input__suggestions-wrapper:empty {
+  display: none;
+}
+
+.puresight-header-search .stx-query-input .stx-suggestions-wrapper,
+.puresight-header-search .stx-query-input .stx-suggestions-wrapper > li {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.puresight-header-search .stx-suggestion__item {
+  overflow-wrap: anywhere;
+  color: var(--stx-input-text);
+}
+
+.puresight-header-search .stx-suggestion__item:hover,
+.puresight-header-search .stx-suggestion__item:focus,
+.puresight-header-search .stx-suggestion__item.is-active {
+  background: rgb(179 173 214 / 20.5%);
+  color: var(--stx-input-text);
+  text-decoration: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .puresight-header-search .stx-query-input__search-button {
+    flex-basis: 39px;
+    width: 39px;
+  }
+}
+
+.puresight-header-search .stx-suggestion__item.is-active {
+  outline-color: var(--stx-input-focus);
 }

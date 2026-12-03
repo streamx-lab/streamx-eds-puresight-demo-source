@@ -25,16 +25,19 @@ export async function loadTemplate(doc, templateName) {
   }
 }
 
-let placeholders = '';
-
 async function getPlaceholders() {
-  const url = '/placeholders.json';
-
-  placeholders = await fetch(url).then((resp) => resp.json());
+  try {
+    const response = await fetch('/placeholders.json');
+    if (!response.ok) return [];
+    const { data } = await response.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
 }
 
-await getPlaceholders();
+const placeholders = await getPlaceholders();
 
 export function getTextLabel(key) {
-  return placeholders?.data.find((el) => el.Key === key)?.Text || key;
+  return placeholders.find((entry) => entry?.Key === key)?.Text || key;
 }

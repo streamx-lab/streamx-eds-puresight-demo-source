@@ -55,7 +55,7 @@ export default async function decorate(block) {
             ${navbarItemsHTML}
 
             <div class="navbar-item">
-              <div id="autocomplete">
+              <div id="autocomplete" class="puresight-header-search">
               </div>
             </div>
           </div>
