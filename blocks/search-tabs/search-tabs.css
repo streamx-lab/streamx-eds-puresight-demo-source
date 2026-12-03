@@ -1,5 +1,7 @@
 .search-tabs {
   min-width: 0;
+  /* stylelint-disable-next-line custom-property-pattern -- Search UI theme variable. */
+  --stx-z-query-input: auto;
 }
 
 .search-tabs .stx-tabs {
@@ -8,6 +10,14 @@
 
 /* Existing library class names use BEM notation. */
 /* stylelint-disable selector-class-pattern */
+.search-tabs .stx-query-input__suggestions-wrapper {
+  z-index: 1;
+}
+
+.search-tabs .stx-query-input__suggestions-wrapper:not(:has(.stx-suggestion__item)) {
+  display: none;
+}
+
 .search-tabs #stx-tab-content-products .stx-results-panel__results-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

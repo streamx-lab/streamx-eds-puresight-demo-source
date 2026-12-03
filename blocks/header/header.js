@@ -13,16 +13,12 @@ export default async function decorate(block) {
 
   const logoLink = logoWrapper.querySelector('a').href;
   const logoImg = logoWrapper.querySelector('img').src;
-  const menuItmes = menuItemsWrapper.querySelectorAll('li');
-
-  const navbarItemsHTML = [...menuItmes].map((item) => {
+  const menuItems = menuItemsWrapper.querySelectorAll('li');
+  const navbarItemsHTML = [...menuItems].map((item) => {
     const link = item.querySelector('a');
-
     link.classList.add('navbar-item');
-
     return link.outerHTML;
   }).join('');
-
   const headerFragment = document.createRange().createContextualFragment(`
     <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
       <div class="container is-widescreen">
